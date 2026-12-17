@@ -1,87 +1,67 @@
-# Welcome to React Router!
+# Resumind
 
-A modern, production-ready template for building full-stack React applications using React Router.
-
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/remix-run/react-router-templates/tree/main/default)
+Resumind helps you review resumes against a target role. Upload a PDF, add the company and job details, and get AI-generated feedback, including an ATS score and suggestions. Your saved resumes and uploaded files are managed through Puter.js.
 
 ## Features
 
-- 🚀 Server-side rendering
-- ⚡️ Hot Module Replacement (HMR)
-- 📦 Asset bundling and optimization
-- 🔄 Data loading and mutations
-- 🔒 TypeScript by default
-- 🎉 TailwindCSS for styling
-- 📖 [React Router docs](https://reactrouter.com/)
+- Upload resumes with drag-and-drop or file selection.
+- Convert PDFs to preview images and view the original document.
+- Generate role-specific resume feedback and ATS suggestions.
+- Browse saved resume reviews from the home page.
+- Sign in with Puter.js to use its authentication, file storage, key-value storage, and AI services.
+- Clear stored app data from the dedicated `/wipe` route.
 
-## Getting Started
+## Tech stack
 
-### Installation
+- React and TypeScript
+- React Router (Framework Mode)
+- Tailwind CSS and `tw-animate-css`
+- Zustand for client-side state
+- Puter.js for authentication, cloud file/key-value storage, and AI feedback
+- `pdfjs-dist` for PDF processing
+- `react-dropzone` for file uploads
+- `clsx` and `tailwind-merge` for composing CSS classes
 
-Install the dependencies:
+## Routes
+
+| Route | Purpose |
+| --- | --- |
+| `/` | View your saved resume reviews. Sign-in is required. |
+| `/auth` | Sign in or out with Puter.js; returns to the requested page after sign-in. |
+| `/upload` | Add job details and a PDF resume to generate feedback. |
+| `/resume/:id` | View a saved resume and its feedback. |
+| `/wipe` | Review files in your Puter filesystem and wipe app data. This is destructive: the action deletes the listed files and flushes the Puter key-value store. |
+
+## Getting started
+
+### Requirements
+
+- Node.js and npm
+- A browser with access to the Puter.js service
+- A Puter account to sign in and use the app's cloud storage and AI features
+
+### Install and run
 
 ```bash
 npm install
-```
-
-### Development
-
-Start the development server with HMR:
-
-```bash
 npm run dev
 ```
 
-Your application will be available at `http://localhost:5173`.
+Open the local URL printed by the development server (usually `http://localhost:5173`).
 
-## Building for Production
+Puter.js is loaded from `https://js.puter.com/v2/` by the app, so the browser needs network access to that service. No project-specific environment variables are currently required.
 
-Create a production build:
+### Validate and build
 
 ```bash
+npm run typecheck
 npm run build
 ```
 
-## Deployment
-
-### Docker Deployment
-
-To build and run using Docker:
+To serve a production build:
 
 ```bash
-docker build -t my-app .
-
-# Run the container
-docker run -p 3000:3000 my-app
+npm run start
 ```
 
-The containerized application can be deployed to any platform that supports Docker, including:
-
-- AWS ECS
-- Google Cloud Run
-- Azure Container Apps
-- Digital Ocean App Platform
-- Fly.io
-- Railway
-
-### DIY Deployment
-
-If you're familiar with deploying Node applications, the built-in app server is production-ready.
-
-Make sure to deploy the output of `npm run build`
-
-```
-├── package.json
-├── package-lock.json (or pnpm-lock.yaml, or bun.lockb)
-├── build/
-│   ├── client/    # Static assets
-│   └── server/    # Server-side code
-```
-
-## Styling
-
-This template comes with [Tailwind CSS](https://tailwindcss.com/) already configured for a simple default starting experience. You can use whatever CSS framework you prefer.
-
----
-
-Built with ❤️ using React Router.
+Build the app with `npm run build` before starting the production server.
